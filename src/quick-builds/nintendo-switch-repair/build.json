@@ -31,7 +31,15 @@
     "IMG_012.JPG": 18,
     "IMG_017.JPG": 19,
     "Screenshot 2026-10-25 at 10.51.05.png": 20,
-    "ChatGPT Image 25 Oct 2026, 10_30_30.png": 21
+    "ChatGPT Image 25 Oct 2026, 10_30_30.png": 21,
+    "IMG_021.JPG": 22,
+    "Screenshot 2026-12-10 at 08.42.58.png": 23,
+    "WhatsApp Image 2026-12-10 at 09.16.44.jpeg": 24,
+    "VID_009.MOV": 25,
+    "VID_011.MOV": 26,
+    "WhatsApp Image 2026-12-07 at 13.57.15.jpeg": 27,
+    "WhatsApp Image 2026-12-09 at 17.23.51.jpeg": 28,
+    "WhatsApp Image 2026-12-09 at 16.13.20.jpeg": 29
   },
   "media_descriptions": {
     "WhatsApp Image 2026-09-19 at 18.17.46.jpeg": [
@@ -101,6 +109,27 @@
     ],
     "IMG_021.JPG": [
       "I tried to straighten the crooked capacitor and it broke in half, so I removed it and cleaned the area."
+    ],
+    "Screenshot 2026-12-10 at 08.42.58.png": [
+      "Finding this was a game changer. This helped me replace the capacitors and resisters I knocked off the board with the right equivalents and make sure everything was connected correctly."
+    ],
+    "VID_009.MOV": [
+      "This is me learning in realtime how to micro solder. It took me awhile to figure out how to heat the flux just enough (with the air speed low) to make it sticky so that the component stayed in place while the solder melted. I got much better at it after a few hours of trial and error."
+    ],
+    "VID_011.MOV": [
+      "So much cleaning..."
+    ],
+    "WhatsApp Image 2026-12-07 at 13.57.15.jpeg": [
+      "YOJOCK meter is turning on but the switch is drawing no current... so charging is not working."
+    ],
+    "WhatsApp Image 2026-12-09 at 17.23.51.jpeg": [
+      "It turns on tho so this is a huge step in the right direction"
+    ],
+    "WhatsApp Image 2026-12-09 at 16.13.20.jpeg": [
+      "Still a major problem. Need to figure out what is causing this error."
+    ],
+    "WhatsApp Image 2026-12-10 at 09.16.44.jpeg": [
+      "This gives a good sense of the scale. The components I need to replace are ridiculously small."
     ]
   }
 }
