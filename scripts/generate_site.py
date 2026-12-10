@@ -38,6 +38,27 @@ def atomic_write(filepath, content, mode='w', encoding='utf-8'):
     os.replace(temp_path, filepath)
 
 
+_WHITESPACE_SENSITIVE_BLOCK = re.compile(r'(<(script|style|pre|textarea)\b.*?</\2\s*>)', re.S | re.I)
+
+
+def compact_html(markup):
+    """Drop source indentation outside whitespace-sensitive elements.
+
+    Each newline is kept, so whitespace between inline elements still renders
+    as a single space; only the bytes spent on template indentation go away.
+    """
+    parts = _WHITESPACE_SENSITIVE_BLOCK.split(markup)
+    # re.split with two groups yields: text, block, tag-name, text, block, tag-name, ...
+    out = []
+    for index, part in enumerate(parts):
+        kind = index % 3
+        if kind == 0:
+            out.append(re.sub(r'\n[ \t]+', '\n', part))
+        elif kind == 1:
+            out.append(part)
+    return ''.join(out)
+
+
 def set_base_dir(base):
     """Update global directory paths when targeting an isolated output root."""
     global BASE_DIR, MAJOR_BUILDS_DIR, QUICK_BUILDS_DIR, TEMPLATES_DIR, SITE_CONFIG
@@ -651,7 +672,7 @@ def load_media_descriptions(config, slug):
 
 def json_for_script(value):
     """Serialize JSON safely for embedding in an inline script element."""
-    return json.dumps(value).replace('<', '\\u003c')
+    return json.dumps(value, separators=(',', ':')).replace('<', '\\u003c')
 
 def render_gallery_card(item, title, index):
     thumb_attr = escape(item.get('thumb', ''), quote=True)
@@ -1211,7 +1232,7 @@ def render_major_build_page(b, build_page_tmpl=None, build_id=None, major_nav=No
         .replace('{{ GALLERY_JSON }}', gallery_json))
 
     build_out = os.path.join(MAJOR_BUILDS_DIR, b['slug'], 'index.html')
-    atomic_write(build_out, rendered_build)
+    atomic_write(build_out, compact_html(rendered_build))
     print(f"Rendered major-builds/{b['slug']}/index.html ({len(b['gallery'])} media items)")
     return rendered_build
 
@@ -1262,7 +1283,7 @@ def render_quick_build_page(qb, build_page_tmpl=None, build_id=None, major_nav=N
         .replace('{{ GALLERY_JSON }}', gallery_json))
 
     qb_out = os.path.join(QUICK_BUILDS_DIR, qb['slug'], 'index.html')
-    atomic_write(qb_out, rendered_qb)
+    atomic_write(qb_out, compact_html(rendered_qb))
     print(f"Rendered quick-builds/{qb['slug']}/index.html ({len(qb['gallery'])} media items)")
     return rendered_qb
 
@@ -1369,7 +1390,7 @@ def render_home_page(major_builds, quick_builds, home_tmpl=None, build_id=None, 
         .replace('{{ QUICK_BUILD_COUNT }}', f"{len(quick_builds)} {'Build' if len(quick_builds) == 1 else 'Builds'}")
         .replace('{{ QUICK_BUILD_CARDS }}', '\n'.join(quick_cards_html)))
 
-    atomic_write(os.path.join(BASE_DIR, 'index.html'), rendered_home)
+    atomic_write(os.path.join(BASE_DIR, 'index.html'), compact_html(rendered_home))
     print("Rendered root index.html")
     return rendered_home
 
