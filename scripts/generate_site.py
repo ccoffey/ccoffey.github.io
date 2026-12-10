@@ -18,6 +18,7 @@ BASE_DIR = os.environ.get('SITE_ROOT') or os.getcwd()
 MAJOR_BUILDS_DIR = os.path.join(BASE_DIR, 'major-builds')
 QUICK_BUILDS_DIR = os.path.join(BASE_DIR, 'quick-builds')
 TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
+POSTER_WEBP_BUDGET_BYTES = 150 * 1024
 
 _SHA256_CACHE = {}
 _VIDEO_META_CACHE = {}
@@ -546,7 +547,12 @@ def ensure_video_poster(video_path, thumbs_dir):
         if not os.path.exists(poster_webp_dst) or os.path.getmtime(poster_dst) > os.path.getmtime(poster_webp_dst):
             try:
                 with Image.open(poster_dst) as img:
-                    img.save(poster_webp_dst, 'WEBP', quality=82)
+                    # Step quality down for unusually detailed frames so posters
+                    # stay within the 150 KB WebP budget enforced by the tests.
+                    for quality in (82, 76, 70, 64, 58):
+                        img.save(poster_webp_dst, 'WEBP', quality=quality)
+                        if os.path.getsize(poster_webp_dst) <= POSTER_WEBP_BUDGET_BYTES:
+                            break
                 print(f"Generated WebP video poster: {poster_webp_fn}")
             except Exception as e:
                 print(f"Error generating WebP video poster for {video_name}: {e}")

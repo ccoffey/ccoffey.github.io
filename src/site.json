@@ -12,6 +12,7 @@
   "project_order": {
     "major-builds": [
       "claw-machine",
+      "nintendo-switch-repair",
       "arcade",
       "chimera",
       "mop-bot",

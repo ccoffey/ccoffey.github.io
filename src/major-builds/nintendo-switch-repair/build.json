@@ -1,14 +1,15 @@
 {
   "published_date": "2026-10-25",
   "title": "Nintendo Switch Repair",
-  "subtitle": "Not charging, no signs of life at all.",
-  "description": "Last week, my kids' Nintendo Switch completely died and refused to charge. I found a short on the M92T36 power management IC, micro-soldered a replacement chip, and now it's working again",
+  "subtitle": "Not charging and won't turn on, no signs of life at all.",
+  "description": "My kids' Nintendo Switch died completely and wouldn't charge. I traced the fault to a bad pin on the USB-C port and a short on the M92T36 power management IC. Replacing that chip was my first time using a rework station, and I caused a lot of collateral damage along the way. Fixing it taught me to micro-solder: I replaced dozens of SMD components, some as small as 0201 (0.6 × 0.3 mm), then swapped the USB-C port and replaced the M92T36 a second time.",
   "tags": [
     "Micro soldering",
     "Console repair"
   ],
   "dates": "September 2026",
-  "cover_image": "WhatsApp Image 2026-09-19 at 18.10.10.jpg",
+  "story": "<article class=\"project-post\">\n  <p>My kids' Nintendo Switch died completely and wouldn't charge. I traced the fault to a bad pin on the USB-C port and a short on the M92T36 power management IC. Replacing that chip was my first time using a rework station, and I caused a lot of collateral damage along the way. Fixing it taught me to micro-solder: I replaced dozens of SMD components, some as small as 0201 (0.6 &times; 0.3 mm), then swapped the USB-C port and replaced the M92T36 a second time.</p>\n</article>",
+  "cover_image": "2026-09-27 at 15.42.00.JPG",
   "photos": {
     "WhatsApp Image 2026-09-19 at 18.10.10.jpg": 0,
     "WhatsApp Image 2026-09-19 at 18.17.46.jpeg": 1,
