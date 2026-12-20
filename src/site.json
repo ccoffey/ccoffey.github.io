@@ -13,10 +13,10 @@
     "major-builds": [
       "claw-machine",
       "nintendo-switch-repair",
-      "arcade",
       "chimera",
       "mop-bot",
-      "magic-stairs"
+      "magic-stairs",
+      "arcade"
     ],
     "quick-builds": [
       "ps5-hdmi-repair",

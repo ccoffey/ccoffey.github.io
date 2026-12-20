@@ -523,10 +523,9 @@ def get_video_metadata(video_path):
 
 def video_mime_type(filename):
     ext = os.path.splitext(filename)[1].lower()
-    return {
-        '.mov': 'video/quicktime',
-        '.webm': 'video/webm'
-    }.get(ext, 'video/mp4')
+    # Chrome skips any <source> typed video/quicktime without trying it, even though it
+    # plays H.264 .mov files, so .mov is deliberately declared as video/mp4.
+    return {'.webm': 'video/webm'}.get(ext, 'video/mp4')
 
 def ensure_video_poster(video_path, thumbs_dir):
     """Return a gallery-ready poster filename, extracting with color-space tone mapping when needed."""

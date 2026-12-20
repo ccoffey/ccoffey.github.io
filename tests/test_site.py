@@ -842,7 +842,7 @@ class TestGeneratorInvariants(unittest.TestCase):
 
     def test_video_mime_type_matches_supported_extensions(self):
         self.assertEqual(generate_site.video_mime_type('demo.mp4'), 'video/mp4')
-        self.assertEqual(generate_site.video_mime_type('demo.mov'), 'video/quicktime')
+        self.assertEqual(generate_site.video_mime_type('demo.mov'), 'video/mp4')
         self.assertEqual(generate_site.video_mime_type('demo.webm'), 'video/webm')
 
     def test_sha256_computation(self):
