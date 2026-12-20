@@ -12,10 +12,11 @@
   "project_order": {
     "major-builds": [
       "claw-machine",
-      "arcade",
+      "nintendo-switch-repair",
       "chimera",
       "mop-bot",
-      "magic-stairs"
+      "magic-stairs",
+      "arcade"
     ],
     "quick-builds": [
       "ps5-hdmi-repair",

@@ -1,0 +1,195 @@
+{
+  "published_date": "2026-10-25",
+  "title": "Nintendo Switch Repair",
+  "subtitle": "Not charging and won't turn on, no signs of life at all.",
+  "description": "My kids' Nintendo Switch died completely and wouldn't charge. The cause was a shorted USB-C port, but knocking tiny components off the board while replacing the charging chip turned a simple repair into a three-month crash course in micro-soldering.",
+  "tags": [
+    "Microsoldering",
+    "Rework Station",
+    "USB-C",
+    "Hardware Repair",
+    "Nintendo Switch"
+  ],
+  "dates": "September – December 2026",
+  "story": "<article class=\"project-post\">\n  <p>My kids' Nintendo Switch died after some liquid got near the charging port and it was used with a non-Nintendo charger. It wouldn't charge or turn on, and there were no signs of life at all.</p>\n  <p>I found the charging line shorted to ground and blamed the M92T36, the chip that manages USB-C charging. I had only used a rework station once before, but I removed it anyway. The short was still there. The real culprit was the USB-C port, and once that came off, the short was gone.</p>\n  <p>Then I made things worse. While fitting the new chip, my hand shook so much that I knocked at least five tiny components off the board. Some were 0201 size: 0.6 &times; 0.3 mm, about as big as a grain of sand. Putting them back is how I learned to micro-solder.</p>\n  <p>In December, after I cleared a solder bridge and replaced the battery, the Nintendo logo finally appeared. It was followed by an error code, and it still wouldn't charge. I fitted a second M92T36, then followed the voltage across the board until it stopped. One pin on the new chip wasn't soldered properly. I reflowed it and the meter jumped to 15 volts. It was charging!</p>\n  <p>I celebrated too early. Putting it back together, I snapped the fan cable, and the screen now went black after the logo. I resoldered every pin on the chip, created a new short, fixed that too, and at last it booted to the lock screen.</p>\n  <p>One new fan later, the left Joy-Con wouldn't connect. I had installed its ribbon cable upside down. That was the easiest fix of the whole project.</p>\n  <p>It took three months, two charging chips, a USB-C port, a battery, a fan and a lot of isopropyl alcohol. My chief tester reports that Minecraft works perfectly.</p>\n</article>",
+  "cover_image": "WhatsApp Image 2026-09-19 at 18.10.10.jpg",
+  "photos": {
+    "WhatsApp Image 2026-09-19 at 18.10.10.jpg": 0,
+    "WhatsApp Image 2026-09-19 at 18.17.46.jpeg": 1,
+    "WhatsApp Image 2026-09-19 at 18.32.39.jpeg": 2,
+    "WhatsApp Video 2026-09-26 at 18.35.08.mp4": 3,
+    "6f45a7c0911ee30f1d647e5edf7d354203fdfd06 IMG_018_ 2026-09-19 at 18.50.35.jpeg": 4,
+    "Screenshot 2026-09-19 at 18.25.16.png": 5,
+    "2026-09-27 at 15.29.00.MOV": 6,
+    "WhatsApp Image 2026-09-27 at 15.30.54.jpeg": 7,
+    "2026-09-27 at 15.42.00.JPG": 8,
+    "WhatsApp Video 2026-09-27 at 16.08.53.mp4": 9,
+    "2026-09-28 at 15.00.00.MOV": 10,
+    "2026-09-28 at 15.10.00.MOV": 11,
+    "IMG_005.JPG": 12,
+    "2026-09-28 at 15.20.00.JPG": 13,
+    "IMG_008.JPG": 14,
+    "IMG_009.JPG": 15,
+    "IMG_011.JPG": 16,
+    "WhatsApp Video 2026-10-09 at 14.13.39.mp4": 17,
+    "IMG_012.JPG": 18,
+    "IMG_017.JPG": 19,
+    "IMG_021.JPG": 20,
+    "ChatGPT Image 25 Oct 2026, 10_30_30.png": 21,
+    "Screenshot 2026-10-25 at 10.51.05.png": 22,
+    "Screenshot 2026-12-10 at 08.42.58.png": 23,
+    "WhatsApp Image 2026-12-10 at 09.16.44.jpeg": 24,
+    "VID_009.MOV": 25,
+    "VID_011.MOV": 26,
+    "WhatsApp Image 2026-12-07 at 13.57.15.jpeg": 27,
+    "WhatsApp Image 2026-12-09 at 17.23.51.jpeg": 28,
+    "WhatsApp Image 2026-12-09 at 16.13.20.jpeg": 29,
+    "Finding the PCB File That Saved Me.mp4": 30,
+    "2026-12-14 at 17.50.59.jpeg": 31,
+    "WhatsApp Image 2026-12-20 at 14.51.43.jpeg": 32,
+    "Screenshot 2026-12-20 at 14.52.22.png": 33,
+    "2026-12-16 at 16.17.17.jpeg": 34,
+    "WhatsApp Image 2026-12-20 at 14.51.24.jpeg": 35,
+    "WhatsApp Image 2026-12-20 at 14.51.24 (1).jpeg": 36,
+    "WhatsApp Image 2026-12-20 at 14.51.24 (2).jpeg": 37,
+    "WhatsApp Image 2026-12-20 at 14.51.24 (4).jpeg": 38,
+    "WhatsApp Image 2026-12-20 at 14.51.24 (5).jpeg": 39,
+    "WhatsApp Image 2026-12-20 at 14.51.24 (6).jpeg": 40,
+    "WhatsApp Image 2026-12-20 at 14.51.24 (7).jpeg": 41,
+    "WhatsApp Image 2026-12-20 at 15.40.20.jpeg": 42
+  },
+  "media_descriptions": {
+    "WhatsApp Image 2026-09-19 at 18.17.46.jpeg": [
+      "My Yojock meter won't even power on with the Switch plugged in."
+    ],
+    "WhatsApp Image 2026-09-19 at 18.32.39.jpeg": [
+      "After watching a lot of Youtube videos, I suspect the M92T36. The M92T36 is the USB-C Power Delivery (charging/power management) IC chip on the Nintendo Switch OLED motherboard, it negotiates voltage with a charger or dock before power is sent into the system."
+    ],
+    "Screenshot 2026-09-19 at 18.25.16.png": [
+      "I ordered a brand new M92T36 chip from MBI Tech Parts, a family owned supplier based in Donegal, Ireland."
+    ],
+    "WhatsApp Image 2026-09-19 at 18.10.10.jpg": [
+      "I tested the battery with a multimeter and found that while the charge is very low, it is still healthy."
+    ],
+    "2026-09-27 at 15.29.00.MOV": [
+      "I removed the M92T36 Charge Control Chip using my rework station."
+    ],
+    "WhatsApp Image 2026-09-27 at 15.30.54.jpeg": [
+      "Then I cleaned everything up using 99.9% IPA and these new nano-cleaning sponges. They are so much better than the cotton buds I had been using until now because they don't leave annoying strands of fiber behind!"
+    ],
+    "2026-09-27 at 15.42.00.JPG": [
+      "Post cleaning."
+    ],
+    "WhatsApp Video 2026-09-27 at 16.08.53.mp4": [
+      "The short is still there with the chip removed. New theory: the USB-C port needs to be replaced."
+    ],
+    "2026-09-28 at 15.10.00.MOV": [
+      "Clean-up time! I used plenty of 99.9% IPA along with some brand new tools to replace the terrible cotton buds I was using previously."
+    ],
+    "2026-09-28 at 15.00.00.MOV": [
+      "I decided to remove the USB-C port. My 3rd time using a rework station."
+    ],
+    "2026-09-28 at 15.20.00.JPG": [
+      "After removing the USBC port, the VBUS short (Pin 9 of the M92T36) is gone.",
+      "From what I've read online, normally when a USB-C port needs to be replaced like mine did, it's already too late for the M92T36 IC because it likely received a voltage spike and blew up, requiring replacement as well."
+    ],
+    "WhatsApp Video 2026-09-26 at 18.35.08.mp4": [
+      "A dead short on the capacitor across pins 8 (GND) and 9 (VBUS), possibly caused by the M92T36 being shorted internally?"
+    ],
+    "6f45a7c0911ee30f1d647e5edf7d354203fdfd06 IMG_018_ 2026-09-19 at 18.50.35.jpeg": [
+      "The short I am seeing is that pin 9 (VBUS) is being pulled to GND."
+    ],
+    "IMG_005.JPG": [
+      "Old USB-C port removed"
+    ],
+    "IMG_008.JPG": [
+      "Added some flux so that I can tin the new USB-C port"
+    ],
+    "IMG_009.JPG": [
+      "Tinned and ready to be installed"
+    ],
+    "IMG_011.JPG": [
+      "I'm not entirely happy with the solder around the four anchor points, but for my current level of experience, it's not too bad."
+    ],
+    "IMG_012.JPG": [
+      "Good news: I managed to install the new M92T36 chip.\nBad news: My hand was so shaky that I knocked at least five components off their pads while trying to place it.",
+      "Now would be a great time not to panic! 😱"
+    ],
+    "IMG_017.JPG": [
+      "Only one at the top of the chip but that is also going to need re-alignment/replacement.",
+      "The white fluff is coming from the old q-tips which I stopped using after this."
+    ],
+    "ChatGPT Image 25 Oct 2026, 10_30_30.png": [
+      "I found this hand-annotated schematic online [here](https://files.zzattack.org/img/console/switch/oled/Components/bottom.jpg) and cropped it. Thank you internet stranger, I owe you one."
+    ],
+    "Screenshot 2026-10-25 at 10.51.05.png": [
+      "I ordered the components I needed, plus some."
+    ],
+    "IMG_021.JPG": [
+      "I tried to straighten the crooked capacitor and it broke in half, so I removed it and cleaned the area."
+    ],
+    "Screenshot 2026-12-10 at 08.42.58.png": [
+      "Finding this was a game changer. This helped me replace the capacitors and the resistors that I knocked off the board with the right equivalents and make sure everything was connected correctly."
+    ],
+    "VID_009.MOV": [
+      "This is me learning in realtime how to micro solder. It took me awhile to figure out how to heat the flux just enough (with the air speed low) to make it sticky so that the component stayed in place while the solder melted. I got much better at it after a few hours of trial and error."
+    ],
+    "VID_011.MOV": [
+      "So much cleaning..."
+    ],
+    "WhatsApp Image 2026-12-07 at 13.57.15.jpeg": [
+      "YOJOCK meter is turning on but the switch is drawing no current... so charging is still not working."
+    ],
+    "WhatsApp Image 2026-12-09 at 17.23.51.jpeg": [
+      "It turns on tho so this is a huge step in the right direction"
+    ],
+    "WhatsApp Image 2026-12-09 at 16.13.20.jpeg": [
+      "Still a major problem. Need to figure out what is causing this error. Hopefully it is the same reason it won't charge."
+    ],
+    "WhatsApp Image 2026-12-10 at 09.16.44.jpeg": [
+      "This gives a good sense of the scale I am working at here. The components I need to replace are ridiculously small."
+    ],
+    "WhatsApp Video 2026-10-09 at 14.13.39.mp4": [
+      "A2 being grounded turned out to be a manufacture defect with this USBC breakout board. \n\nI figured it out because I had a second breakout board and testing both while not plugged in showed that only one of them had A2 grounded even when nothing was plugged in."
+    ],
+    "Finding the PCB File That Saved Me.mp4": [
+      "This let me check every pin on the chip against what it should connect to."
+    ],
+    "WhatsApp Image 2026-12-20 at 14.51.24.jpeg": [
+      "New fan installed! I don't like the look of that heat paste, going to clean that off and replace it with some Arctic MX-6."
+    ],
+    "WhatsApp Image 2026-12-20 at 14.51.24 (6).jpeg": [
+      "A more experienced technician would have noticed at this point that the left Joy-Con's ribbon cable is installed upside down.\n\nI didn't notice until I had the console fully back together and the left Joy-Con would not connect or charge 😅"
+    ],
+    "WhatsApp Image 2026-12-20 at 14.51.24 (7).jpeg": [
+      "It works and it charges"
+    ],
+    "WhatsApp Image 2026-12-20 at 14.51.43.jpeg": [
+      "And I broke the fan's ribbon cable. This was a stupid mistake, I was tired, I should have left this until the morning."
+    ],
+    "Screenshot 2026-12-20 at 14.52.22.png": [
+      "Expensive mistake, also took a few days to arrive and I didn't want to have the Switch turned on for more than a few seconds without the fan."
+    ],
+    "WhatsApp Image 2026-12-20 at 14.51.24 (1).jpeg": [
+      "Cleaned the old heat paste off with some IPA"
+    ],
+    "WhatsApp Image 2026-12-20 at 15.40.20.jpeg": [
+      "My chief tester (my youngest daughter) says that Minecraft works perfectly! Couldn't be happier with how this turned out, it was a journey but I learned an awful lot along the way."
+    ],
+    "WhatsApp Image 2026-12-20 at 14.51.24 (2).jpeg": [
+      "Old paste on the heatsink."
+    ],
+    "WhatsApp Image 2026-12-20 at 14.51.24 (4).jpeg": [
+      "All clean."
+    ],
+    "WhatsApp Image 2026-12-20 at 14.51.24 (5).jpeg": [
+      "Fresh Arctic MX-6 and back together. The battery is new too."
+    ],
+    "2026-12-14 at 17.50.59.jpeg": [
+      "15 volts and current flowing. It's charging!"
+    ],
+    "2026-12-16 at 16.17.17.jpeg": [
+      "It boots all the way to the lock screen! I turned it straight off again because there was still no fan."
+    ]
+  }
+}

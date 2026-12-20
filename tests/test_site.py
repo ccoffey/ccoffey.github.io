@@ -628,6 +628,19 @@ class TestGeneratorInvariants(unittest.TestCase):
         self.assertNotIn('</script', serialized.lower())
         self.assertEqual(json.loads(serialized), payload)
 
+    def test_compact_html_drops_indentation_but_keeps_whitespace_sensitive_blocks(self):
+        markup = (
+            '<div>\n    <span>a</span>\n    <span>b</span>\n</div>\n'
+            '<script>\n    const s = `x\n    y`;\n</script>\n'
+            '<pre>\n    keep\n</pre>\n  <style>\n    a { color: red; }\n  </style>'
+        )
+        self.assertEqual(
+            generate_site.compact_html(markup),
+            '<div>\n<span>a</span>\n<span>b</span>\n</div>\n'
+            '<script>\n    const s = `x\n    y`;\n</script>\n'
+            '<pre>\n    keep\n</pre>\n<style>\n    a { color: red; }\n  </style>'
+        )
+
     def test_local_comment_editor_persists_and_removes_comments(self):
         with tempfile.TemporaryDirectory() as temporary_dir:
             config_path = Path(temporary_dir) / 'build.json'
@@ -829,7 +842,7 @@ class TestGeneratorInvariants(unittest.TestCase):
 
     def test_video_mime_type_matches_supported_extensions(self):
         self.assertEqual(generate_site.video_mime_type('demo.mp4'), 'video/mp4')
-        self.assertEqual(generate_site.video_mime_type('demo.mov'), 'video/quicktime')
+        self.assertEqual(generate_site.video_mime_type('demo.mov'), 'video/mp4')
         self.assertEqual(generate_site.video_mime_type('demo.webm'), 'video/webm')
 
     def test_sha256_computation(self):

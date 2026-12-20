@@ -18,6 +18,7 @@ BASE_DIR = os.environ.get('SITE_ROOT') or os.getcwd()
 MAJOR_BUILDS_DIR = os.path.join(BASE_DIR, 'major-builds')
 QUICK_BUILDS_DIR = os.path.join(BASE_DIR, 'quick-builds')
 TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
+POSTER_WEBP_BUDGET_BYTES = 150 * 1024
 
 _SHA256_CACHE = {}
 _VIDEO_META_CACHE = {}
@@ -35,6 +36,27 @@ def atomic_write(filepath, content, mode='w', encoding='utf-8'):
         temp_file.write(content)
         temp_path = temp_file.name
     os.replace(temp_path, filepath)
+
+
+_WHITESPACE_SENSITIVE_BLOCK = re.compile(r'(<(script|style|pre|textarea)\b.*?</\2\s*>)', re.S | re.I)
+
+
+def compact_html(markup):
+    """Drop source indentation outside whitespace-sensitive elements.
+
+    Each newline is kept, so whitespace between inline elements still renders
+    as a single space; only the bytes spent on template indentation go away.
+    """
+    parts = _WHITESPACE_SENSITIVE_BLOCK.split(markup)
+    # re.split with two groups yields: text, block, tag-name, text, block, tag-name, ...
+    out = []
+    for index, part in enumerate(parts):
+        kind = index % 3
+        if kind == 0:
+            out.append(re.sub(r'\n[ \t]+', '\n', part))
+        elif kind == 1:
+            out.append(part)
+    return ''.join(out)
 
 
 def set_base_dir(base):
@@ -501,10 +523,9 @@ def get_video_metadata(video_path):
 
 def video_mime_type(filename):
     ext = os.path.splitext(filename)[1].lower()
-    return {
-        '.mov': 'video/quicktime',
-        '.webm': 'video/webm'
-    }.get(ext, 'video/mp4')
+    # Chrome skips any <source> typed video/quicktime without trying it, even though it
+    # plays H.264 .mov files, so .mov is deliberately declared as video/mp4.
+    return {'.webm': 'video/webm'}.get(ext, 'video/mp4')
 
 def ensure_video_poster(video_path, thumbs_dir):
     """Return a gallery-ready poster filename, extracting with color-space tone mapping when needed."""
@@ -546,7 +567,12 @@ def ensure_video_poster(video_path, thumbs_dir):
         if not os.path.exists(poster_webp_dst) or os.path.getmtime(poster_dst) > os.path.getmtime(poster_webp_dst):
             try:
                 with Image.open(poster_dst) as img:
-                    img.save(poster_webp_dst, 'WEBP', quality=82)
+                    # Step quality down for unusually detailed frames so posters
+                    # stay within the 150 KB WebP budget enforced by the tests.
+                    for quality in (82, 76, 70, 64, 58):
+                        img.save(poster_webp_dst, 'WEBP', quality=quality)
+                        if os.path.getsize(poster_webp_dst) <= POSTER_WEBP_BUDGET_BYTES:
+                            break
                 print(f"Generated WebP video poster: {poster_webp_fn}")
             except Exception as e:
                 print(f"Error generating WebP video poster for {video_name}: {e}")
@@ -645,7 +671,7 @@ def load_media_descriptions(config, slug):
 
 def json_for_script(value):
     """Serialize JSON safely for embedding in an inline script element."""
-    return json.dumps(value).replace('<', '\\u003c')
+    return json.dumps(value, separators=(',', ':')).replace('<', '\\u003c')
 
 def render_gallery_card(item, title, index):
     thumb_attr = escape(item.get('thumb', ''), quote=True)
@@ -1205,7 +1231,7 @@ def render_major_build_page(b, build_page_tmpl=None, build_id=None, major_nav=No
         .replace('{{ GALLERY_JSON }}', gallery_json))
 
     build_out = os.path.join(MAJOR_BUILDS_DIR, b['slug'], 'index.html')
-    atomic_write(build_out, rendered_build)
+    atomic_write(build_out, compact_html(rendered_build))
     print(f"Rendered major-builds/{b['slug']}/index.html ({len(b['gallery'])} media items)")
     return rendered_build
 
@@ -1256,7 +1282,7 @@ def render_quick_build_page(qb, build_page_tmpl=None, build_id=None, major_nav=N
         .replace('{{ GALLERY_JSON }}', gallery_json))
 
     qb_out = os.path.join(QUICK_BUILDS_DIR, qb['slug'], 'index.html')
-    atomic_write(qb_out, rendered_qb)
+    atomic_write(qb_out, compact_html(rendered_qb))
     print(f"Rendered quick-builds/{qb['slug']}/index.html ({len(qb['gallery'])} media items)")
     return rendered_qb
 
@@ -1363,7 +1389,7 @@ def render_home_page(major_builds, quick_builds, home_tmpl=None, build_id=None, 
         .replace('{{ QUICK_BUILD_COUNT }}', f"{len(quick_builds)} {'Build' if len(quick_builds) == 1 else 'Builds'}")
         .replace('{{ QUICK_BUILD_CARDS }}', '\n'.join(quick_cards_html)))
 
-    atomic_write(os.path.join(BASE_DIR, 'index.html'), rendered_home)
+    atomic_write(os.path.join(BASE_DIR, 'index.html'), compact_html(rendered_home))
     print("Rendered root index.html")
     return rendered_home
 
